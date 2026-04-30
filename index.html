@@ -1,0 +1,72 @@
+<!--
+  BROKEN ARROWS - Interactive audiovisual poster
+
+  Audio:
+  1. Put your local song file in this same folder.
+  2. Open script.js and change CONFIG.audio.fileName.
+  3. Start the experience with the main button. Browsers require one user gesture
+     before audio, Web Audio and webcam input can begin.
+
+  Lyrics:
+  Edit the LYRICS_TIMELINE array in script.js. Each item supports:
+  startTime, endTime, text, mode and accent.
+-->
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Broken Arrows | Interactive Avicii-Inspired Poster</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="experience" aria-label="Cartel interactivo audiovisual inspirado en Broken Arrows de Avicii">
+      <section class="layer layer-background" aria-hidden="true">
+        <canvas id="backgroundCanvas"></canvas>
+      </section>
+
+      <section class="layer layer-middleground" aria-hidden="true">
+        <canvas id="energyCanvas"></canvas>
+      </section>
+
+      <section class="layer layer-foreground">
+        <div class="poster-copy">
+          <p class="eyebrow">AVICII ENERGY STUDY</p>
+          <h1>Broken Arrows</h1>
+          <p class="signal">Move. Breathe. Let the light answer.</p>
+        </div>
+
+        <div id="lyricsStage" class="lyrics-stage" aria-live="polite">
+          <span id="lyricText" class="lyric-text">Press play to ignite the poster</span>
+        </div>
+
+        <img
+          id="introMark"
+          class="intro-mark"
+          src="avicii-logo-more-muca-transparent.png"
+          alt="Avicii"
+        />
+
+        <div class="interaction-readout" aria-label="Estado de interacción">
+          <span id="audioStatus">audio idle</span>
+          <span id="rateStatus">rate 1.00x</span>
+          <span id="cameraStatus">camera waiting</span>
+        </div>
+
+        <div class="controls" aria-label="Controles principales">
+          <button id="startButton" type="button">Start Experience</button>
+          <button id="pauseButton" type="button" disabled>Pause</button>
+          <button id="cameraButton" type="button">Enable Camera</button>
+        </div>
+
+        <p class="hint">Mouse changes drift and tempo. Camera motion opens the light.</p>
+      </section>
+
+      <audio id="song" preload="auto"></audio>
+      <video id="cameraVideo" playsinline muted></video>
+      <canvas id="cameraSampler" aria-hidden="true"></canvas>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
